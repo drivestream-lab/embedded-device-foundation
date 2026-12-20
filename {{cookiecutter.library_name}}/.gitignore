@@ -1,0 +1,12 @@
+/build/
+/build-san/
+*.o
+*.a
+.DS_Store
+.env
+*.pem
+
+# Launchpad harness — local skill hubs (re-created by apply-harness)
+.harness/skills/
+.agents/
+.claude/
