@@ -10,7 +10,7 @@ a null cloud profile, and pin instructions for
 | **Template engine** | Cookiecutter |
 | **Version** | see [`VERSION`](VERSION) (currently **0.2.0**) · [CHANGELOG](CHANGELOG.md) |
 | **License** | [MIT](LICENSE) |
-| **Constitution** | Pin **`embedded-device-rules`** @ **v0.3.0** at `.cursor/rules` |
+| **Constitution** | Pin **`embedded-device-rules`** @ **v0.4.0** at `.cursor/rules` |
 | **Stack** | C17 · CMake · host POSIX stubs |
 | **Host tools** | `cmake`, `clang-format`, `cppcheck` |
 

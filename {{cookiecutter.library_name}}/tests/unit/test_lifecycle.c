@@ -3,6 +3,9 @@
 #include "{{ cookiecutter.library_name | replace('-', '_') }}/port_os.h"
 #include "{{ cookiecutter.library_name | replace('-', '_') }}/{{ cookiecutter.library_name | replace('-', '_') }}.h"
 
+#include "host_run_dir.h"
+#include "test_run_dir.h"
+
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -27,6 +30,46 @@ static void expect_err({{ cookiecutter.library_name | replace('-', '_') }}_err_t
     } else {
         /* pass */
     }
+}
+
+/* Test run isolation: this run has a run folder outside the checkout, and
+ * the host ports and the tests resolve a run-time file to the same place. */
+static void expect_run_folder(void)
+{
+    static const char probe[] = "run-folder-probe";
+    FILE *fp;
+    int ch;
+
+    if (test_run_dir_outside_checkout() == 0) {
+        (void)fprintf(stderr, "FAIL: run folder missing or inside the checkout\n");
+        g_fails += 1u;
+        return;
+    } else {
+        /* isolated */
+    }
+    fp = host_run_open(probe, "wb");
+    if ((fp == NULL) || (fputc('x', fp) == EOF) || (fclose(fp) != 0)) {
+        (void)fprintf(stderr, "FAIL: host port could not write in the run folder\n");
+        g_fails += 1u;
+        return;
+    } else {
+        /* written by the port helper */
+    }
+    fp = fopen(test_run_path(probe), "rb");
+    if (fp == NULL) {
+        (void)fprintf(stderr, "FAIL: test and host port disagree on the run folder\n");
+        g_fails += 1u;
+    } else {
+        ch = fgetc(fp);
+        (void)fclose(fp);
+        if (ch != 'x') {
+            (void)fprintf(stderr, "FAIL: run folder probe read back wrong\n");
+            g_fails += 1u;
+        } else {
+            /* same file */
+        }
+    }
+    (void)host_run_remove(probe);
 }
 
 static {{ cookiecutter.library_name | replace('-', '_') }}_err_t ext_ok(void *arg)
@@ -79,6 +122,7 @@ int main(void)
     expect_ok({{ cookiecutter.library_name | replace('-', '_') }}_port_mono_ms(&now_ms), "clock");
     (void)now_ms;
     expect_err({{ cookiecutter.library_name | replace('-', '_') }}_get_diag(&ctx, NULL), "diag null");
+    expect_run_folder();
 
     if (g_fails != 0u) {
         return 1;

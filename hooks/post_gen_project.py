@@ -24,6 +24,6 @@ Next steps:
   make run
 
 Required host tools: cmake, clang-format, cppcheck.
-Mount embedded-device-rules @ v0.3.0 as a git submodule at .cursor/rules (see README).
+Mount embedded-device-rules @ v0.4.0 as a git submodule at .cursor/rules (see README).
 """
 )

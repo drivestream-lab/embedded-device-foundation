@@ -4,6 +4,33 @@ All notable changes to `embedded-device-foundation` are documented here.
 
 ---
 
+## v0.3.0
+
+### Changed
+
+- Align chassis with `embedded-device-rules` v0.4.0 (test run isolation).
+- `scripts/run_tests.sh` gives each test run a fresh run folder in the
+  system temp folder, exported as `<PREFIX>_RUN_DIR`; removed on pass, kept on
+  failure.
+- On failure the runner writes a bundle (output, run-time files with size and
+  first bytes, a copy of the run folder) to `build/test-failures/` and reruns
+  the test in fresh folders to classify it as deterministic, intermittent or
+  passes-alone. `REPEAT=N`, `LOAD=1` and `TEST_RERUNS=N` are available.
+- `src/ports/host/host_run_dir.h` and `tests/support/test_run_dir.h` resolve
+  run-time files by name inside the run folder.
+- `make check` runs `scripts/check_run_paths.sh`, which rejects literal
+  run-time paths in tests and host ports unless the line cites a product ADR.
+- Unit tests, plain and sanitized, run through the runner; `test_lifecycle`
+  checks that its run folder is outside the checkout.
+
+### Migration guide
+
+- Copy `scripts/run_tests.sh`, `scripts/check_run_paths.sh`,
+  `src/ports/host/host_run_dir.h` and `tests/support/test_run_dir.h`, with
+  your prefix; route `make test` through the runner; add `run-paths` to
+  `make check`.
+- Replace literal run-time paths in tests and host ports with the helpers.
+
 ## v0.2.0
 
 ### Changed

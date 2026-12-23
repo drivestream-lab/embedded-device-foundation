@@ -47,5 +47,7 @@ target_link_libraries(${LIB_NAME} PUBLIC Threads::Threads)
 add_executable(${LIB_NAME}_host src/app/main.c)
 target_link_libraries(${LIB_NAME}_host PRIVATE ${LIB_NAME})
 
+# Every test target is built by `make check`, so a broken test fails there.
 add_executable(test_lifecycle tests/unit/test_lifecycle.c)
+target_include_directories(test_lifecycle PRIVATE tests/support src/ports/${OS_PORT})
 target_link_libraries(test_lifecycle PRIVATE ${LIB_NAME})

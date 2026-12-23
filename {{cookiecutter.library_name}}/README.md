@@ -8,7 +8,7 @@ Generated from [`embedded-device-foundation`](https://github.com/drivestream-lab
 
 ```bash
 git submodule add https://github.com/drivestream-lab/embedded-device-rules.git .cursor/rules
-cd .cursor/rules && git checkout v0.3.0
+cd .cursor/rules && git checkout v0.4.0
 ```
 
 ## Develop
